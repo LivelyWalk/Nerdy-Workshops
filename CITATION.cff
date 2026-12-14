@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these workshops, their code or their data, please cite them as below."
+title: "Nerdy-Workshops: open workshops on LivelyWalk's algorithms"
+type: software
+authors:
+  - name: "LivelyWalk"
+    website: "https://livelywalk.com"
+  - given-names: "Arsham"
+    family-names: "Mostaani"
+    alias: "a-mostaani"
+    website: "https://github.com/a-mostaani"
+repository-code: "https://github.com/LivelyWalk/Nerdy-Workshops"
+license: Apache-2.0
+keywords:
+  - GPS
+  - Kalman filter
+  - benchmark
+  - localisation
