@@ -1,0 +1,608 @@
+{
+  "dataset": "tier0/v0/dev",
+  "entries": [
+    {
+      "label": "raw",
+      "filter": "raw",
+      "params": {},
+      "group": "baseline"
+    },
+    {
+      "label": "moving-average-5",
+      "filter": "moving-average",
+      "params": {
+        "window": 5
+      },
+      "group": "baseline"
+    },
+    {
+      "label": "kalman-plain",
+      "filter": "kalman",
+      "params": {
+        "useAccuracy": false,
+        "maxAccuracy": 500
+      },
+      "group": "baseline"
+    },
+    {
+      "label": "kalman",
+      "filter": "kalman",
+      "params": {},
+      "group": "baseline"
+    },
+    {
+      "label": "kalman+gate",
+      "filter": "kalman",
+      "params": {
+        "gateSpeed": 3
+      },
+      "group": "baseline"
+    },
+    {
+      "label": "kalman+gate −accuracy weighting",
+      "filter": "kalman",
+      "params": {
+        "gateSpeed": 3,
+        "useAccuracy": false
+      },
+      "group": "ablation"
+    },
+    {
+      "label": "kalman+gate −accuracy cut-off",
+      "filter": "kalman",
+      "params": {
+        "gateSpeed": 3,
+        "maxAccuracy": 500
+      },
+      "group": "ablation"
+    }
+  ],
+  "rows": [
+    {
+      "label": "raw",
+      "group": "baseline",
+      "overall": {
+        "walks": 20,
+        "medianError": 6.196901379258521,
+        "p95Error": 37.05975237458856,
+        "lag": 0.140625,
+        "stuckWalks": 0,
+        "distanceErrorPct": 297.9430499523249,
+        "stopPrecision": null,
+        "stopRecall": null,
+        "falseJumps": 384,
+        "recovery": 0
+      },
+      "byScenario": {
+        "open-sky": {
+          "walks": 4,
+          "medianError": 2.4465346020859258,
+          "p95Error": 5.287313228397654,
+          "lag": 0,
+          "stuckWalks": 0,
+          "distanceErrorPct": 14.651566052354957,
+          "stopPrecision": null,
+          "stopRecall": null,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "standing-still": {
+          "walks": 4,
+          "medianError": 5.8677919368764755,
+          "p95Error": 20.383130169366556,
+          "lag": null,
+          "stuckWalks": 0,
+          "distanceErrorPct": null,
+          "stopPrecision": null,
+          "stopRecall": null,
+          "falseJumps": 41,
+          "recovery": null
+        },
+        "stop-and-go": {
+          "walks": 4,
+          "medianError": 6.109413012653672,
+          "p95Error": 37.3309222601167,
+          "lag": 0.3125,
+          "stuckWalks": 0,
+          "distanceErrorPct": 373.03087497724937,
+          "stopPrecision": null,
+          "stopRecall": null,
+          "falseJumps": 90,
+          "recovery": null
+        },
+        "tram-ride": {
+          "walks": 4,
+          "medianError": 6.83857362039291,
+          "p95Error": 27.916567999945958,
+          "lag": 0.125,
+          "stuckWalks": 0,
+          "distanceErrorPct": 93.45042148014048,
+          "stopPrecision": null,
+          "stopRecall": null,
+          "falseJumps": 40,
+          "recovery": 0
+        },
+        "urban-canyon": {
+          "walks": 4,
+          "medianError": 9.72219372428362,
+          "p95Error": 94.38082821511593,
+          "lag": 0.125,
+          "stuckWalks": 0,
+          "distanceErrorPct": 591.1204037526854,
+          "stopPrecision": null,
+          "stopRecall": null,
+          "falseJumps": 213,
+          "recovery": null
+        }
+      }
+    },
+    {
+      "label": "moving-average-5",
+      "group": "baseline",
+      "overall": {
+        "walks": 20,
+        "medianError": 9.551004546983432,
+        "p95Error": 29.182434501977923,
+        "lag": 5.890625,
+        "stuckWalks": 0,
+        "distanceErrorPct": 43.75902707588724,
+        "stopPrecision": 0.7554487179487179,
+        "stopRecall": 0.24533583166008907,
+        "falseJumps": 131,
+        "recovery": 80.73525
+      },
+      "byScenario": {
+        "open-sky": {
+          "walks": 4,
+          "medianError": 8.269245063423021,
+          "p95Error": 10.664028559120535,
+          "lag": 5.875,
+          "stuckWalks": 0,
+          "distanceErrorPct": 3.405617374234089,
+          "stopPrecision": 1,
+          "stopRecall": null,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "standing-still": {
+          "walks": 4,
+          "medianError": 5.7291488912321515,
+          "p95Error": 21.578428286848997,
+          "lag": null,
+          "stuckWalks": 0,
+          "distanceErrorPct": null,
+          "stopPrecision": 1,
+          "stopRecall": 0.24674467446744675,
+          "falseJumps": 16,
+          "recovery": null
+        },
+        "stop-and-go": {
+          "walks": 4,
+          "medianError": 9.47102200534263,
+          "p95Error": 27.983818726990883,
+          "lag": 6.25,
+          "stuckWalks": 0,
+          "distanceErrorPct": 56.50224482478856,
+          "stopPrecision": 0.9022435897435898,
+          "stopRecall": 0.2642628205128205,
+          "falseJumps": 30,
+          "recovery": null
+        },
+        "tram-ride": {
+          "walks": 4,
+          "medianError": 10.821016325665294,
+          "p95Error": 48.78168773058654,
+          "lag": 6.125,
+          "stuckWalks": 0,
+          "distanceErrorPct": 2.556626023974532,
+          "stopPrecision": 0.875,
+          "stopRecall": 0.225,
+          "falseJumps": 9,
+          "recovery": 80.73525
+        },
+        "urban-canyon": {
+          "walks": 4,
+          "medianError": 13.464590449254064,
+          "p95Error": 36.904209206342685,
+          "lag": 5.3125,
+          "stuckWalks": 0,
+          "distanceErrorPct": 84.09663058005185,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 76,
+          "recovery": null
+        }
+      }
+    },
+    {
+      "label": "kalman-plain",
+      "group": "baseline",
+      "overall": {
+        "walks": 20,
+        "medianError": 6.966935315825263,
+        "p95Error": 29.615346397539213,
+        "lag": 0.609375,
+        "stuckWalks": 0,
+        "distanceErrorPct": 116.20313199043092,
+        "stopPrecision": 0.4116071428571429,
+        "stopRecall": 0.2080946256390345,
+        "falseJumps": 256,
+        "recovery": 14.586499999999994
+      },
+      "byScenario": {
+        "open-sky": {
+          "walks": 4,
+          "medianError": 2.197885479493393,
+          "p95Error": 5.040990072411711,
+          "lag": 0.125,
+          "stuckWalks": 0,
+          "distanceErrorPct": 3.2225230018492623,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "standing-still": {
+          "walks": 4,
+          "medianError": 6.43605123396862,
+          "p95Error": 27.862333507593757,
+          "lag": null,
+          "stuckWalks": 0,
+          "distanceErrorPct": null,
+          "stopPrecision": 1,
+          "stopRecall": 0.23470054358377013,
+          "falseJumps": 28,
+          "recovery": null
+        },
+        "stop-and-go": {
+          "walks": 4,
+          "medianError": 6.7052499107267645,
+          "p95Error": 33.743411368729106,
+          "lag": 0.6875,
+          "stuckWalks": 0,
+          "distanceErrorPct": 149.15368345094438,
+          "stopPrecision": 0.762202380952381,
+          "stopRecall": 0.26458333333333334,
+          "falseJumps": 59,
+          "recovery": null
+        },
+        "tram-ride": {
+          "walks": 4,
+          "medianError": 8.280421246297207,
+          "p95Error": 28.040100510026114,
+          "lag": 1.0625,
+          "stuckWalks": 0,
+          "distanceErrorPct": 30.721395782872644,
+          "stopPrecision": 0.29583333333333334,
+          "stopRecall": 0.125,
+          "falseJumps": 21,
+          "recovery": 14.586499999999994
+        },
+        "urban-canyon": {
+          "walks": 4,
+          "medianError": 11.215068708640327,
+          "p95Error": 53.38989652893535,
+          "lag": 0.5625,
+          "stuckWalks": 0,
+          "distanceErrorPct": 226.27853571644485,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 148,
+          "recovery": null
+        }
+      }
+    },
+    {
+      "label": "kalman",
+      "group": "baseline",
+      "overall": {
+        "walks": 20,
+        "medianError": 6.211591712967898,
+        "p95Error": 22.29996784863596,
+        "lag": 0.578125,
+        "stuckWalks": 0,
+        "distanceErrorPct": 73.31110338559861,
+        "stopPrecision": 0.4587902661064425,
+        "stopRecall": 0.27412347117064645,
+        "falseJumps": 138,
+        "recovery": 11.52975
+      },
+      "byScenario": {
+        "open-sky": {
+          "walks": 4,
+          "medianError": 2.255100462427338,
+          "p95Error": 4.826176561336366,
+          "lag": 0.0625,
+          "stuckWalks": 0,
+          "distanceErrorPct": 4.908863424770813,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "standing-still": {
+          "walks": 4,
+          "medianError": 5.777805225613532,
+          "p95Error": 16.209293252587134,
+          "lag": null,
+          "stuckWalks": 0,
+          "distanceErrorPct": null,
+          "stopPrecision": 1,
+          "stopRecall": 0.3140370801786061,
+          "falseJumps": 12,
+          "recovery": null
+        },
+        "stop-and-go": {
+          "walks": 4,
+          "medianError": 6.088249762156404,
+          "p95Error": 19.14127402884872,
+          "lag": 0.75,
+          "stuckWalks": 0,
+          "distanceErrorPct": 95.6740127061181,
+          "stopPrecision": 0.7689513305322129,
+          "stopRecall": 0.3083333333333333,
+          "falseJumps": 30,
+          "recovery": null
+        },
+        "tram-ride": {
+          "walks": 4,
+          "medianError": 7.335715079188167,
+          "p95Error": 23.37940800798858,
+          "lag": 1,
+          "stuckWalks": 0,
+          "distanceErrorPct": 17.282533754900086,
+          "stopPrecision": 0.525,
+          "stopRecall": 0.2,
+          "falseJumps": 14,
+          "recovery": 11.52975
+        },
+        "urban-canyon": {
+          "walks": 4,
+          "medianError": 9.601088035454048,
+          "p95Error": 47.943687392418994,
+          "lag": 0.5,
+          "stuckWalks": 0,
+          "distanceErrorPct": 136.0660540067998,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 82,
+          "recovery": null
+        }
+      }
+    },
+    {
+      "label": "kalman+gate",
+      "group": "baseline",
+      "overall": {
+        "walks": 20,
+        "medianError": 7.71313952050001,
+        "p95Error": 94.93145506460982,
+        "lag": 0.4583333333333333,
+        "stuckWalks": 4,
+        "distanceErrorPct": 27.805577441017498,
+        "stopPrecision": 0.46786764705882355,
+        "stopRecall": 0.30100215168575684,
+        "falseJumps": 12,
+        "recovery": 138.70874999999998
+      },
+      "byScenario": {
+        "open-sky": {
+          "walks": 4,
+          "medianError": 2.255100462427338,
+          "p95Error": 4.826176561336366,
+          "lag": 0.0625,
+          "stuckWalks": 0,
+          "distanceErrorPct": 4.908863424770813,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "standing-still": {
+          "walks": 4,
+          "medianError": 5.324407233067554,
+          "p95Error": 10.826214750952833,
+          "lag": null,
+          "stuckWalks": 0,
+          "distanceErrorPct": null,
+          "stopPrecision": 1,
+          "stopRecall": 0.35092312172393714,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "stop-and-go": {
+          "walks": 4,
+          "medianError": 5.533382318039267,
+          "p95Error": 11.244095198896826,
+          "lag": 0.75,
+          "stuckWalks": 0,
+          "distanceErrorPct": 32.047001578459266,
+          "stopPrecision": 0.8143382352941176,
+          "stopRecall": 0.3520833333333333,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "tram-ride": {
+          "walks": 4,
+          "medianError": 17.105490749473844,
+          "p95Error": 430.87650536109385,
+          "lag": null,
+          "stuckWalks": 4,
+          "distanceErrorPct": 16.840783650890387,
+          "stopPrecision": 0.525,
+          "stopRecall": 0.2,
+          "falseJumps": 5,
+          "recovery": 138.70874999999998
+        },
+        "urban-canyon": {
+          "walks": 4,
+          "medianError": 8.347316839492045,
+          "p95Error": 16.88428345076925,
+          "lag": 0.5625,
+          "stuckWalks": 0,
+          "distanceErrorPct": 27.01656535873889,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 7,
+          "recovery": null
+        }
+      }
+    },
+    {
+      "label": "kalman+gate −accuracy weighting",
+      "group": "ablation",
+      "overall": {
+        "walks": 20,
+        "medianError": 11.121008673365878,
+        "p95Error": 92.73837536111944,
+        "lag": 0.5208333333333334,
+        "stuckWalks": 4,
+        "distanceErrorPct": 27.478256715009262,
+        "stopPrecision": 0.4386111111111111,
+        "stopRecall": 0.2991429346554565,
+        "falseJumps": 9,
+        "recovery": 132.296
+      },
+      "byScenario": {
+        "open-sky": {
+          "walks": 4,
+          "medianError": 2.197885479493393,
+          "p95Error": 5.040990072411711,
+          "lag": 0.125,
+          "stuckWalks": 0,
+          "distanceErrorPct": 3.2225230018492623,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "standing-still": {
+          "walks": 4,
+          "medianError": 5.240438703716498,
+          "p95Error": 10.833016237155348,
+          "lag": null,
+          "stuckWalks": 0,
+          "distanceErrorPct": null,
+          "stopPrecision": 1,
+          "stopRecall": 0.35800572704329253,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "stop-and-go": {
+          "walks": 4,
+          "medianError": 5.511864466061305,
+          "p95Error": 11.435006970531749,
+          "lag": 0.8125,
+          "stuckWalks": 0,
+          "distanceErrorPct": 31.322335404232952,
+          "stopPrecision": 0.8180555555555556,
+          "stopRecall": 0.36442307692307696,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "tram-ride": {
+          "walks": 4,
+          "medianError": 34.692220051698094,
+          "p95Error": 419.6503629390234,
+          "lag": null,
+          "stuckWalks": 4,
+          "distanceErrorPct": 19.448879401308975,
+          "stopPrecision": 0.37499999999999994,
+          "stopRecall": 0.175,
+          "falseJumps": 5,
+          "recovery": 132.296
+        },
+        "urban-canyon": {
+          "walks": 4,
+          "medianError": 7.962634665860107,
+          "p95Error": 16.732500586475,
+          "lag": 0.625,
+          "stuckWalks": 0,
+          "distanceErrorPct": 25.44631967788102,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 4,
+          "recovery": null
+        }
+      }
+    },
+    {
+      "label": "kalman+gate −accuracy cut-off",
+      "group": "ablation",
+      "overall": {
+        "walks": 20,
+        "medianError": 7.734638324203507,
+        "p95Error": 94.81951073525893,
+        "lag": 0.4166666666666667,
+        "stuckWalks": 4,
+        "distanceErrorPct": 28.765502927943906,
+        "stopPrecision": 0.47696078431372546,
+        "stopRecall": 0.3156923226259278,
+        "falseJumps": 11,
+        "recovery": 138.70874999999998
+      },
+      "byScenario": {
+        "open-sky": {
+          "walks": 4,
+          "medianError": 2.255100462427338,
+          "p95Error": 4.826176561336366,
+          "lag": 0.0625,
+          "stuckWalks": 0,
+          "distanceErrorPct": 4.908863424770813,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "standing-still": {
+          "walks": 4,
+          "medianError": 5.3310003420874,
+          "p95Error": 10.866202980992625,
+          "lag": null,
+          "stuckWalks": 0,
+          "distanceErrorPct": null,
+          "stopPrecision": 1,
+          "stopRecall": 0.35092312172393714,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "stop-and-go": {
+          "walks": 4,
+          "medianError": 5.5171468617317885,
+          "p95Error": 11.123907123357778,
+          "lag": 0.75,
+          "stuckWalks": 0,
+          "distanceErrorPct": 33.244557841520475,
+          "stopPrecision": 0.8223039215686274,
+          "stopRecall": 0.37115384615384617,
+          "falseJumps": 0,
+          "recovery": null
+        },
+        "tram-ride": {
+          "walks": 4,
+          "medianError": 17.10039406532448,
+          "p95Error": 429.8333261016549,
+          "lag": null,
+          "stuckWalks": 4,
+          "distanceErrorPct": 16.184022387225887,
+          "stopPrecision": 0.5625,
+          "stopRecall": 0.22500000000000003,
+          "falseJumps": 5,
+          "recovery": 138.70874999999998
+        },
+        "urban-canyon": {
+          "walks": 4,
+          "medianError": 8.469549889446533,
+          "p95Error": 17.44794090895291,
+          "lag": 0.4375,
+          "stuckWalks": 0,
+          "distanceErrorPct": 29.94321176362011,
+          "stopPrecision": 0,
+          "stopRecall": null,
+          "falseJumps": 6,
+          "recovery": null
+        }
+      }
+    }
+  ]
+}

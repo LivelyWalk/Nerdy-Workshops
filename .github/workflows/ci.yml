@@ -1,0 +1,30 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test-and-score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: The committed dev set matches the generator
+        run: |
+          npm run gps:generate
+          git diff --exit-code -- gps-filter/data || (echo "Run 'npm run gps:generate' and commit the data." && exit 1)
+      - name: Score every filter on the dev set
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run gps:run -- --readme | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Committed results are up to date
+        run: git diff --exit-code -- gps-filter/results gps-filter/README.md || (echo "Run 'npm run gps:run -- --readme' and commit the results." && exit 1)

@@ -1,0 +1,4 @@
+node_modules/
+# The private test set is generated from a secret seed and never committed.
+gps-filter/data/tier0/*/test/
+gps-filter/results/test*

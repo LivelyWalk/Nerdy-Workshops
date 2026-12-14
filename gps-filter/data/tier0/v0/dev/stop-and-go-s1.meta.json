@@ -1,0 +1,12 @@
+{
+  "name": "stop-and-go-s1",
+  "tier": 0,
+  "scenario": "stop-and-go",
+  "tags": [
+    "walk",
+    "stop",
+    "urban"
+  ],
+  "seed": 1,
+  "sampleInterval": 3
+}

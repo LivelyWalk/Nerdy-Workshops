@@ -1,0 +1,22 @@
+{
+  "name": "nerdy-workshops",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open workshops on LivelyWalk's algorithms. First workshop: filtering a walker's phone GPS.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "gps:generate": "tsx gps-filter/scripts/generate.ts",
+    "gps:score": "tsx gps-filter/scripts/score.ts",
+    "gps:run": "tsx gps-filter/scripts/run.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.8.3",
+    "vitest": "^3.2.7"
+  }
+}

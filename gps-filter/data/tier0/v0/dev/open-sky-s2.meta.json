@@ -1,0 +1,11 @@
+{
+  "name": "open-sky-s2",
+  "tier": 0,
+  "scenario": "open-sky",
+  "tags": [
+    "walk",
+    "open-sky"
+  ],
+  "seed": 2,
+  "sampleInterval": 3
+}

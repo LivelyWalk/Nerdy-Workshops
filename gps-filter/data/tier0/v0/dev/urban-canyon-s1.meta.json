@@ -1,0 +1,11 @@
+{
+  "name": "urban-canyon-s1",
+  "tier": 0,
+  "scenario": "urban-canyon",
+  "tags": [
+    "walk",
+    "urban"
+  ],
+  "seed": 1,
+  "sampleInterval": 3
+}

@@ -1,0 +1,11 @@
+{
+  "name": "standing-still-s3",
+  "tier": 0,
+  "scenario": "standing-still",
+  "tags": [
+    "stop",
+    "urban"
+  ],
+  "seed": 3,
+  "sampleInterval": 3
+}

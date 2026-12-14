@@ -1,0 +1,12 @@
+{
+  "name": "tram-ride-s1",
+  "tier": 0,
+  "scenario": "tram-ride",
+  "tags": [
+    "walk",
+    "ride",
+    "urban"
+  ],
+  "seed": 1,
+  "sampleInterval": 3
+}
